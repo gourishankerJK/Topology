@@ -1,0 +1,85 @@
+\section{Convergence} 
+In a topological space, we often want to describe points that are ``infinitely close'' to a subset, regardless of whether they actually belong to that subset. This intuition is formalized through the concept of limit points.
+
+\begin{definition}[Limit Point]
+Let $(X, \mathcal{T})$ be a topological space and let $A \subseteq X$. A point $p \in X$ is called a \textbf{limit point} of $A$ if every neighborhood $U$ of $p$ contains at least one point of $A$ \textit{other than $p$ itself}. 
+
+Formally, for every open set $U$ containing $p$, we have:
+\[ U \cap (A \setminus \{p\}) \neq \emptyset \]
+\end{definition}
+
+\begin{warning}
+    Notice the strict condition: the intersection must contain a point of $A$ \textit{distinct from $p$}. If $p \in A$, it is not enough for the neighborhood to simply capture $p$. It must capture some other point of the set.
+\end{warning}
+
+\begin{definition}[Isolated Point]
+Let $(X, \mathcal{T})$ be a topological space and let $A \subseteq X$. A point $p \in A$ is called an \textbf{isolated point} of $A$ if there exists a neighborhood $U$ of $p$ such that $U$ intersects $A$ exactly at $p$.
+
+Formally, there exists an open set $U$ containing $p$ such that:
+\[ U \cap A = \{p\} \]
+\end{definition}
+
+\begin{remark}
+    For any point $p \in A$, the definitions of limit point and isolated point are exact logical negations of each other. Therefore, every point in a set $A$ is either a limit point of $A$ or an isolated point of $A$. (Note that a point $p \notin A$ can be a limit point, but by definition, an isolated point of $A$ must belong to $A$).
+\end{remark}
+
+\vspace{1em}\noindent{\fontsize{16}{30}\sffamily\bfseries Examples in the Real Line}\par\vspace{0.5em}
+
+\begin{example}[Limit points of an open interval]
+Let $A = (0, 1)$ be an open interval in $\mathbb{R}$ equipped with the standard topology. 
+\begin{itemize}
+    \item Any point $x \in (0, 1)$ is a limit point. Any open interval around $x$ will overlap with $(0, 1)$ and contain infinitely many other points of $A$.
+    \item The boundary points $0$ and $1$ (which are $p \notin A$) are also limit points. For example, any neighborhood of $1$ contains an interval $(1-\epsilon, 1+\epsilon)$. Since $\epsilon > 0$, the interval $(1-\epsilon, 1)$ is non-empty and is contained entirely within $A$, satisfying the condition.
+    \item The set of all limit points of $A = (0, 1)$ is exactly the closed interval $[0, 1]$.
+\end{itemize}
+\end{example}
+
+\begin{example}[A sequence yielding isolated points]
+Consider the subset $B = \{ \frac{1}{n} \mid n \in \mathbb{N}^+ \} = \{1, \frac{1}{2}, \frac{1}{3}, \dots \}$ in $\mathbb{R}$.
+\begin{itemize}
+    \item The point $0$ is a limit point of $B$. Any neighborhood around $0$ contains an interval $(-\epsilon, \epsilon)$. By the Archimedean property, we can always find an integer $N$ such that $\frac{1}{N} < \epsilon$, ensuring the neighborhood captures a point of $B$.
+    \item Every point $p \in B$ is an \textbf{isolated point}. For instance, consider $p = \frac{1}{3}$. We can easily find a sufficiently small $\epsilon$-neighborhood around $\frac{1}{3}$ that is completely disjoint from its neighbors $\frac{1}{2}$ and $\frac{1}{4}$. This neighborhood intersects $B$ only at $\{\frac{1}{3}\}$. 
+\end{itemize}
+\end{example}
+
+
+
+\begin{definition}[Dense Subset]
+A subset $B$ of a topological space $X$ is said to be \textbf{dense} in $X$ if its closure is the entire space:
+\[ \overline{B} = X \]
+
+\end{definition}
+We say a subset is ``dense'' if it essentially permeates the entire space, leaving no open regions untouched.
+\begin{example}[Rationals in the Reals]
+The set of rational numbers $\mathbb{Q}$ is dense in $\mathbb{R}$. Although $\mathbb{Q}$ has ''holes'' (the irrationals), any interval around any real number $x$ (no matter how small) is guaranteed to contain a rational number. Hence, every real number is in the closure of $\mathbb{Q}$.
+\end{example}
+
+\begin{proposition}[Characterization of Denseness]
+Let $X$ be a topological space. A subset $B \subseteq X$ is dense in $X \iff$ every non-empty open set $C \subseteq X$ contains at least one point of $B$ (i.e., $C \cap B \neq \emptyset$).
+\end{proposition}
+
+\begin{proof}
+($\implies$) Assume $B$ is dense in $X$, so $\overline{B} = X$. Let $C$ be any non-empty open subset of $X$. Since $C$ is non-empty, we can pick a point $c_0 \in C$. Since $C$ is open, $C$ acts as a neighborhood of $c_0$. Because $\overline{B} = X$, we know $c_0 \in \overline{B}$. By the neighborhood characterization of closure, every neighborhood of $c_0$ must intersect $B$. Since $C$ is a neighborhood of $c_0$, $C$ must intersect $B$. Thus, $C$ contains a point of $B$.
+
+($\impliedby$) Assume every non-empty open set $C \subseteq X$ contains a point of $B$. We want to show $\overline{B} = X$. Let $x \in X$ be an arbitrary point, and let $U$ be any neighborhood of $x$. By definition, $U$ is a non-empty open set (since $x \in U$). By our assumption, $U$ contains a point of $B$. Because every neighborhood of $x$ intersects $B$, it follows that $x \in \overline{B}$. Since this holds for all $x \in X$, we conclude $\overline{B} = X$.
+\end{proof}
+
+
+\begin{definition}[Convergence of a Sequence]
+Let $(X, \mathcal{T})$ be a topological space, and let $(x_i)_{i \in \mathbb{N}}$ be a sequence of points in $X$. We say the sequence \textbf{converges} to a limit $x \in X$ if, for every neighborhood $U$ of $x$, there exists an integer $N$ such that for all indices $i \ge N$, $x_i \in U$.
+\end{definition}
+
+
+In metric spaces (like $\mathbb{R}^n$), the convergence of a sequence $x_i \to x$ is defined using an $\epsilon$-ball: eventually, all elements of the sequence fall inside any $B_\epsilon(x)$. In abstract topology, we replace the metric $\epsilon$-ball with arbitrary open neighborhoods.
+
+This generalized definition connects beautifully with the concept of closed sets and closures, as demonstrated by the following proposition.
+
+\begin{proposition}[Limits of Sequences and Closures]
+Let $A$ be a subset of a topological space $X$. If $(x_i)$ is a sequence of points completely contained in $A$ (that is, $x_i \in A$ for all $i$), and if $(x_i)$ converges to a point $x \in X$, then $x \in \overline{A}$.
+\end{proposition}
+
+\begin{proof}
+To show that $x \in \overline{A}$, we must prove that every neighborhood of $x$ intersects $A$. Let $U$ be an arbitrary neighborhood of $x$. Because the sequence $(x_i)$ converges to $x$, there exists an integer $N$ such that for all $i \ge N$, $x_i \in U$. 
+In particular, the point $x_N$ is in $U$. However, we are given that the entire sequence is in $A$, so $x_N \in A$. Therefore, the point $x_N$ is in both $U$ and $A$, meaning $U \cap A \neq \emptyset$. 
+Since every arbitrary neighborhood of $x$ contains a point of $A$, it follows by definition that $x \in \overline{A}$.
+\end{proof}

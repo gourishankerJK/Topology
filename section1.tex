@@ -1,0 +1,87 @@
+
+\section{Motivation: From the Real Line to Abstract Spaces}
+In Euclidean space like $\mathbb{R}^3$, the convergence of a sequence is defined using an $\epsilon$-ball around a limit point. We say a sequence converges if, eventually, all terms fall within any chosen open $\epsilon$-ball. Notice that this relies on the concept of an \textbf{open set}. 
+
+Topology generalizes this by abstracting away the metric (the distance $d(x,y)$) and focusing solely on the collection of open sets, which act as ''neighborhoods'' around points. This allows us to study properties that are invariant under continuous deformations (stretching and bending, but not cutting and gluing), such as the fact that any loop on a sphere $S^2$ can be contracted to a point, while a loop looping through the hole of a Torus $T^2$ cannot.
+
+
+\begin{definition}
+A \textbf{topology} $\mathcal{T}$ on a set $X$ is a collection of subsets of $X$ satisfying the following three axioms:
+\begin{enumerate}
+    \item $X$ and $\emptyset$ are in $\mathcal{T}$.
+    \item $\mathcal{T}$ is closed under finite intersections: If $A_1, A_2, \dots, A_n \in \mathcal{T}$, then $\bigcap_{i=1}^n A_i \in \mathcal{T}$.
+    \item $\mathcal{T}$ is closed under arbitrary unions: If $\{A_\alpha\}_{\alpha \in J}$ is any collection of sets in $\mathcal{T}$, then $\bigcup_{\alpha \in J} A_\alpha \in \mathcal{T}$.
+\end{enumerate}
+If $\mathcal{T}$ is a topology on $X$, we call the pair $(X, \mathcal{T})$ a \textbf{topological space}. The sets in $\mathcal{T}$ are called \textbf{open sets}.
+\end{definition}
+\begin{marginfigure}
+  \includegraphics[width=\linewidth]{figures/section1/sphere.png}
+  \caption{Sphere}
+  \label{fig:convex-set}
+\end{marginfigure}
+\begin{marginfigure}
+  \includegraphics[width=\linewidth]{figures/section1/r3.png}
+  \caption{Euclidean}
+  \label{fig:nonconvex-set}
+\end{marginfigure}
+\begin{marginfigure}
+  \includegraphics[width=\linewidth]{figures/section1/torus.png}
+  \caption{Torus}
+  \label{fig:nonconvex-set}
+\end{marginfigure}
+\noindent \textit{Intuition:} You can think of open sets as ''neighborhoods'' specifying the local environment around a point. The axioms simply ensure that our system of neighborhoods behaves logically.
+
+\begin{example}[The Discrete Topology]
+Let $X$ be any arbitrary set. The \textbf{discrete topology} is defined by letting $\mathcal{T}$ be the power set of $X$, denoted $\mathcal{P}(X)$. In this topology, every single subset of $X$ is an open set.
+\end{example}
+
+\begin{proof}
+We verify the three axioms:
+\begin{enumerate}
+    \item Since $\mathcal{T} = \mathcal{P}(X)$ is the set of \textit{all} subsets of $X$, both $X \subseteq X$ and $\emptyset \subseteq X$. Thus, $X, \emptyset \in \mathcal{T}$.
+    \item Let $A_1, \dots, A_n \in \mathcal{T}$. Their intersection $\bigcap_{i=1}^n A_i$ is a subset of $X$. Since $\mathcal{T}$ contains \textit{all} subsets of $X$, the intersection is in $\mathcal{T}$.
+    \item Let $\{A_\alpha\}$ be an arbitrary collection of sets in $\mathcal{T}$. Their union $\bigcup A_\alpha$ is simply another subset of $X$, which by definition must be in $\mathcal{P}(X) = \mathcal{T}$.
+\end{enumerate}
+The discrete topology is the ''finest'' topology on $X$ because it contains the maximum possible number of open sets.
+\end{proof}
+
+\begin{example}[The Trivial / Indiscrete Topology]
+Let $X$ be any arbitrary set. The \textbf{trivial topology} is defined as $\mathcal{T} = \{X, \emptyset\}$.
+\end{example}
+
+\begin{proof}
+We verify the three axioms:
+\begin{enumerate}
+    \item By explicit definition, $X \in \mathcal{T}$ and $\emptyset \in \mathcal{T}$.
+    \item Let $A_1, \dots, A_n \in \mathcal{T}$. If any $A_i = \emptyset$, then $\bigcap A_i = \emptyset \in \mathcal{T}$. If no $A_i$ is empty, then $A_i = X$ for all $i$, and their intersection is $X \in \mathcal{T}$.
+    \item Let $\{A_\alpha\}$ be an arbitrary collection of sets in $\mathcal{T}$. If any $A_\alpha = X$, then the union is $X \in \mathcal{T}$. If all $A_\alpha = \emptyset$, then the union is $\emptyset \in \mathcal{T}$.
+\end{enumerate}
+The trivial topology is the ''coarsest'' topology on $X$ because it contains the absolute minimum number of open sets required by the axioms.
+\end{proof}
+
+\begin{example}[A Finite Chain Topology]
+Let $Z = \{1, 2, 3\}$. We can define a topology explicitly as:
+$$ \mathcal{T} = \{\emptyset, \{1\}, \{1, 2\}, \{1, 2, 3\}\} $$
+\end{example}
+\begin{proof}
+Notice that these sets form a chain under inclusion: $\emptyset \subset \{1\} \subset \{1,2\} \subset \{1,2,3\}$.
+\begin{enumerate}
+    \item $Z = \{1,2,3\}$ and $\emptyset$ are explicitly in $\mathcal{T}$.
+    \item The intersection of any finite number of these sets will simply be the ''smallest'' set in the chosen group, which is in the chain and thus in $\mathcal{T}$.
+    \item The union of any arbitrary number of these sets will be the ''largest'' set in the chosen group, which is also in the chain and thus in $\mathcal{T}$.
+\end{enumerate}
+\end{proof}
+
+\begin{example}[The Metric Topology]
+If $(M, d)$ is a metric space (a space with a distance function $d$), we can define a topology on it. A set $A \subseteq M$ is defined to be open if, for every point $x \in A$, there exists an $\epsilon > 0$ such that the open ball $B_\epsilon(x) = \{y \in M \mid d(x,y) < \epsilon\}$ is entirely contained in $A$. This is how the topology of $\mathbb{R}^n$ is formally constructed.
+\end{example}
+
+\begin{remark}
+Notation for common subspaces of Euclidean space that act as the building blocks for manifold theory:
+\begin{itemize}
+    \item \textbf{Unit Interval:} $I = [0,1] \subset \mathbb{R}$
+    \item \textbf{Open Unit Ball:} $B^n = \{x \in \mathbb{R}^n \mid \|x\| < 1\}$
+    \item \textbf{Unit Circle:} $S^1 = \{x \in \mathbb{R}^2 \mid \|x\| = 1\}$
+    \item \textbf{Unit $n$-Sphere:} $S^n = \{x \in \mathbb{R}^{n+1} \mid \|x\| = 1\}$
+\end{itemize}
+\end{remark}

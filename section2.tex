@@ -1,0 +1,112 @@
+we established the definition of a topological space $(X, \mathcal{T})$, relying fundamentally on the axioms governing \textit{open sets}. In this section, we introduce the counterpart to open sets: closed sets. 
+
+\begin{definition}[Closed Set]
+Let $(X, \mathcal{T})$ be a topological space. A subset $A \subseteq X$ is defined to be \textbf{closed} in $X$ if and only if its complement, $X \setminus A$ (often denoted $A^c$), is an open set. That is, $A$ is closed $\iff X \setminus A \in \mathcal{T}$.
+\end{definition}
+
+\begin{warning}
+    \textbf{Caution:} In everyday language, a door is either open or closed. In topology, this mutual exclusivity does \textbf{not} hold. Being closed is \textit{not} the logical negation of being open. A set can be open, closed, both (often called "clopen"), or neither. The concepts are dual under set-theoretic complementation, not logical negation.
+\end{warning}
+
+Because closed sets are defined entirely in terms of open sets via complementation, we can directly translate the three axioms of a topology into three corresponding theorems for closed sets. This translation heavily utilizes \textbf{De Morgan's Laws}, which state that the complement of a union is the intersection of the complements, and vice versa:
+\begin{talign*}
+    \left( \bigcup_{i} A_i \right)^c &= \bigcap_{i} A_i^c \\
+    \left( \bigcap_{i} A_i \right)^c &= \bigcup_{i} A_i^c
+\end{talign*}
+
+\begin{theorem}[Axioms of Closed Sets]
+Let $(X, \mathcal{T})$ be a topological space. The collection of all closed sets in $X$ satisfies the following properties:
+\begin{enumerate}[(1)]
+    \item $X$ and $\emptyset$ are closed.
+    \item The union of any \textbf{finite} collection of closed sets is closed.
+    \item The intersection of any \textbf{arbitrary} collection of closed sets is closed.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We prove these properties by examining the complements:
+\begin{enumerate}[(1)]
+    \item The complement of $\emptyset$ is $X$, which is open. Thus $\emptyset$ is closed. The complement of $X$ is $\emptyset$, which is open. Thus $X$ is closed.
+    \item Let $C_1, C_2, \dots, C_n$ be a finite collection of closed sets. By definition, their complements $C_i^c$ are open. We wish to show that $\bigcup_{i=1}^n C_i$ is closed, which means we must show its complement is open. By De Morgan's Law:
+    \[ \left( \bigcup_{i=1}^n C_i \right)^c = \bigcap_{i=1}^n C_i^c \]
+    Since each $C_i^c$ is open, and topologies are closed under \textit{finite} intersections, this finite intersection is open. Therefore, the finite union of the $C_i$ sets is closed.
+    \item Let $\{C_\alpha\}_{\alpha \in J}$ be an arbitrary collection of closed sets. Then each $C_\alpha^c$ is open. We consider the complement of their intersection:
+    \[ \left( \bigcap_{\alpha \in J} C_\alpha \right)^c = \bigcup_{\alpha \in J} C_\alpha^c \]
+    Since topologies are closed under \textit{arbitrary} unions, this arbitrary union of open sets is open. Therefore, the arbitrary intersection of the $C_\alpha$ sets is closed.
+\end{enumerate}
+\end{proof}
+
+
+\begin{example}[Closed Interval in $\mathbb{R}$]
+Consider the standard topology on $\mathbb{R}$. The closed interval $[a, b]$ is closed because its complement in $\mathbb{R}$ is:
+\[ \mathbb{R} \setminus [a,b] = (-\infty, a) \cup (b, \infty) \]
+Since $(-\infty, a)$ and $(b, \infty)$ are open intervals (and thus open sets), their union is an open set. Because the complement is open, $[a, b]$ is closed.
+\end{example}
+
+\begin{example}[Closed Ball in a Metric Space]
+Let $(M, d)$ be a metric space. The closed ball of radius $r$ centered at $x$ is defined as $\bar{B}_r(x) = \{y \in M \mid d(x, y) \le r\}$. 
+
+To show this is closed, we examine its complement $U = \{y \in M \mid d(x, y) > r\}$. Let $y \in U$. Then $d(x,y) > r$, so let $\epsilon = d(x,y) - r > 0$. We claim that the open ball $B_\epsilon(y)$ is entirely contained in $U$. 
+
+Let $z \in B_\epsilon(y)$. By the triangle inequality:
+\[ d(x, z) + d(z, y) \ge d(x, y) \implies d(x, z) \ge d(x, y) - d(z, y) \]
+Since $z \in B_\epsilon(y)$, we know $d(z, y) < \epsilon$. Thus:
+\[ d(x, z) > d(x, y) - \epsilon = d(x,y) - (d(x,y) - r) = r \]
+Because $d(x, z) > r$, $z \in U$. Therefore, $B_\epsilon(y) \subseteq U$. Since every point $y \in U$ has an open ball around it contained in $U$, the set $U$ is open. Therefore, $\bar{B}_r(x)$ is closed.
+\end{example}
+
+
+Given an arbitrary subset $A$ of a topological space $X$, we might want to "approximate" it using the structure provided by the topology. We can approximate $A$ from the \textit{outside} using closed sets, and from the \textit{inside} using open sets.
+
+\begin{definition}[Closure, Interior, Exterior, Boundary]
+Let $A \subseteq X$. We define four fundamental derived sets:
+\begin{itemize}
+    \item \textbf{Closure ($\overline{A}$):} The intersection of all closed sets in $X$ that contain $A$. It is the \textit{smallest} closed set containing $A$. (Approximation from the outside).
+    \[ \overline{A} = \bigcap \{ C \subseteq X \mid A \subseteq C \text{ and } C \text{ is closed} \} \]
+    \item \textbf{Interior ($A^\circ$):} The union of all open sets in $X$ that are contained in $A$. It is the \textit{largest} open set contained in $A$. (Approximation from the inside).
+    \[ A^\circ = \bigcup \{ U \subseteq X \mid U \subseteq A \text{ and } U \text{ is open} \} \]
+    \item \textbf{Exterior ($\text{Ext}(A)$):} The complement of the closure of $A$. 
+    \[ \text{Ext}(A) = X \setminus \overline{A} = \left( \overline{A} \right)^c \]
+    \item \textbf{Boundary ($\partial A$):} The points that are neither in the interior nor the exterior. 
+    \[ \partial A = X \setminus (A^\circ \cup \text{Ext}(A)) = \overline{A} \cap \overline{X \setminus A} \]
+\end{itemize}
+\end{definition}
+\begin{remark}
+By definition, $\overline{A}$ is closed (it is an arbitrary intersection of closed sets) and $A^\circ$ is open (it is an arbitrary union of open sets). Consequently, $\text{Ext}(A)$ is open (complement of a closed set), and $\partial A$ is closed (complement of the union of two open sets).
+\end{remark}
+
+\section{Neighborhood Characterizations}
+
+The structural definitions above are elegant, but often difficult to use in direct computation. The following proposition translates these global structural definitions into localized properties based on "neighborhoods".
+
+\begin{remark}
+A \textbf{neighborhood} of a point $y \in X$ is simply any open set $U \in \mathcal{T}$ such that $y \in U$. 
+\end{remark}
+
+\begin{proposition}[Neighborhood Properties]
+Let $A \subseteq X$ and let $y \in X$.
+\begin{enumerate}[(a)]
+    \item $y \in A^\circ \iff$ there exists a neighborhood $U$ of $y$ such that $U \subseteq A$.
+    \item $y \in \overline{A} \iff$ every neighborhood $U$ of $y$ intersects $A$ (i.e., $U \cap A \neq \emptyset$).
+    \item $y \in \partial A \iff$ every neighborhood $U$ of $y$ intersects both $A$ and $X \setminus A$.
+    \item $A$ is open $\iff A = A^\circ \iff A \cap \partial A = \emptyset$.
+    \item $A$ is closed $\iff A = \overline{A} \iff \partial A \subseteq A$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We will prove a selection of these characterizations to demonstrate the underlying logic.
+
+\textbf{Proof of (a):} 
+($\implies$) If $y \in A^\circ$, since $A^\circ$ is the union of all open sets contained in $A$, $y$ must belong to at least one such open set, say $U$. Thus, $U$ is a neighborhood of $y$ and $U \subseteq A$.
+($\impliedby$) If there is a neighborhood $U$ of $y$ with $U \subseteq A$, then $U$ is one of the open sets being unioned to form $A^\circ$. Therefore, $y \in U \subseteq A^\circ$.
+
+\textbf{Proof of (b):}
+We will prove this by contrapositive. That is, we will show $y \notin \overline{A} \iff \exists$ a neighborhood $U$ of $y$ completely disjoint from $A$.
+($\implies$) If $y \notin \overline{A}$, then $y$ is in the complement $X \setminus \overline{A}$ (which is the Exterior). Because $\overline{A}$ is closed, its complement is open. Thus, $U = X \setminus \overline{A}$ is an open neighborhood of $y$. Because $\overline{A}$ contains $A$, its complement $U$ must be completely disjoint from $A$.
+($\impliedby$) Suppose there is an open neighborhood $U$ of $y$ such that $U \cap A = \emptyset$. Then its complement $U^c$ is a closed set that completely contains $A$. Because the closure $\overline{A}$ is the intersection of \textit{all} closed sets containing $A$, we must have $\overline{A} \subseteq U^c$. Since $y \in U$, we know $y \notin U^c$, which implies $y \notin \overline{A}$.
+
+\textbf{Proof of (d) [First part: $A$ is open $\iff A = A^\circ$]:}
+($\implies$) If $A$ is open, then $A$ itself is an open set contained within $A$. Since $A^\circ$ is the union of \textit{all} open sets contained in $A$, the union must simply be $A$ itself.
+($\impliedby$) If $A = A^\circ$, then $A$ is equal to an arbitrary union of open sets. By the third axiom of a topology, an arbitrary union of open sets is open. Therefore, $A$ is open.
+\end{proof}
